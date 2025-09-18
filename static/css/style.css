@@ -1,0 +1,416 @@
+body {
+    background-color: #b7d7e7;
+    padding: 0;
+    margin: 0;
+    border-radius: 8px;
+}
+
+.navbar {
+    background-color: #345a9c;
+    padding: 25px;
+    
+    display: flex;
+    justify-content: flex-end;
+}
+
+.navbar a {
+    color: #fafafa;
+    text-decoration: none;
+    padding-right: 20px;
+    font-size: larger;
+}
+
+.navbar a:hover {
+    color: #c1c1c1;
+    transition: color 0.2s ease;
+}
+
+.btn_eliminar {
+    padding: 5px;
+    background-color: #fd5151;
+    color: #FFF;
+    border: solid 2px #fd5151;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: large
+}
+
+.btn_eliminar:hover {
+    background-color: #e03535;
+    cursor: pointer;
+    
+}
+
+.btn_edit {
+    padding: 5px;
+    background-color: #49f143;
+    color: #FFF;
+    border: solid 2px #49f143;
+    border-radius: 6px;
+    font-size: large;
+    font-weight: bold;
+}
+
+.btn_edit:hover {
+    background-color: #3bd835;
+    cursor: pointer;
+    
+}
+
+/* ------------- Lista de Usuarios -------------- */
+/* tabla de usuarios */
+.user_list {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    height: 85vh;
+}
+
+main > h2 {
+    margin: 0%;
+    padding-bottom: 20px;
+}
+
+.tb_users {
+    width: 90%;
+    max-width: 90%;
+    table-layout: auto;
+    background-color: #e6f0ee;
+    font-size: 18px;
+    border-radius: 10px;
+    border-collapse: collapse;
+}
+
+.tb_users a {
+    text-decoration: none;
+    color: #000;
+}
+
+.tb_users a:hover {
+    text-decoration: underline;
+    color: #5477b3;
+}
+
+th {
+    background-color: #4066a7;  
+    color: #ffffff;
+    text-align: center;
+    padding: 4px 8px;
+}
+
+tr:hover {
+    background-color: #d6d8d8;
+}
+
+tr {
+    border: #1f1e1e solid 4px;
+}
+
+td {
+    padding: 5px 8px;
+}
+
+/* ------------- Login General -------------- */
+/* Layout general */
+.login-container {
+    display: flex;
+    min-height: 97vh;
+    background: #f0f4f8; /* azul muy claro */
+    font-family: sans-serif;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+/* Columna izquierda con imagen */
+.login-image {
+    flex: 1;
+    background: url("../images/login-image.jpg") center center;
+    border-radius: 8px 0px 0px 8px;
+    background-size: cover;
+}
+
+/* Columna derecha con el formulario */
+.login-form {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fafafa;
+    box-shadow: -2px 0 15px #0000001a;
+    border-radius: 0px 8px 8px 0px;
+}
+
+/* Caja del formulario */
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e0e6ed;
+    box-shadow: -3px 0 15px #0000001a;
+}
+
+/* Encabezado */
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #1e3a8a; /* azul oscuro */
+}
+
+/* Labels */
+.login-box label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #1e40af; /* azul medio */
+}
+
+/* Inputs */
+.login-box input[type="text"],
+.login-box input[type="email"],
+.login-box input[type="password"] {
+    width: 95%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Botón */
+.login-box .btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb; /* azul primario */
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    
+}
+
+.login-box .btn:hover {
+    background: #1d4ed8;
+}
+
+.login-box p {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #475569;
+}
+
+.login-box a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.login-box a:hover {
+    text-decoration: underline;
+}
+
+/* ---------------- Edición de perfil ---------------*/
+/* Contenedor principal */
+.edit-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+/* Caja del formulario */
+.edit-box {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    border: 1px solid #dbe4ee;
+}
+
+/* Título */
+.edit-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1e3a8a; /* azul oscuro */
+}
+
+/* Campos del formulario */
+.edit_form {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.edit_form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #1e40af;
+}
+
+.edit_form input {
+    width: 95%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Mensajes de error */
+.error {
+    color: #d32f2f;
+    font-size: 13px;
+}
+
+/* Botones */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.btn-submit {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-cancel {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #9ca3af;
+    color: #ffffff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.btn-cancel:hover {
+    background-color: #6b7280;
+}
+
+
+/* ------------ Registro usuario ------------*/
+/* Contenedor principal */
+#register_form {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #00000026;
+    font-family: sans-serif;
+}
+
+/* Título */
+.titulo_principal {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+/* Labels */
+.label_register {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #34495e;
+}
+
+/* Campos de entrada */
+.input_register {
+    width: 95%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #bdc3c7;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Botón de enviar */
+.btn_registro {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Botón primario (registrar) */
+.btn_registro {
+    background: #3498db;
+    color: #fff;
+}
+
+.btn_registro:hover {
+    background: #2980b9;
+}
+
+/* Mensajes de error */
+small {
+    display: block;
+    margin-top: -8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+/*------------------ Perfil --------------------*/
+/* Contenedor principal del perfil */
+#datos_perfil h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 28px;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#datos_perfil {
+    list-style: none;
+    max-width: 450px;
+    margin: 0 auto 25px auto;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    font-size: 16px;
+    padding-bottom: 40px;
+}
+
+#datos_perfil ul{
+    padding-bottom: 10px;
+}
+
+#datos_perfil ul li {
+    margin-bottom: 12px;
+    padding: 2px 0;
+    border-bottom: 1px solid #ecf0f1;
+    font-size: larger;
+    list-style: none;
+}
+
+.btns_perfil {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}

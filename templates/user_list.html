@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Usuarios registrados{% endblock %}
+
+{% block content %}
+<main class="user_list">
+<h2>LISTA DE USUARIOS</h2>
+<table class="tb_users">
+    <tr>
+        <th>Usuario</th>
+        <th>Email</th>
+        <th>Eliminar</th>
+        <th>Editar</th>
+    </tr>
+    {% for user in users %}
+    <tr>
+        <td>
+            <a href="{{ url_for('users.profile', id=user.id) }}">{{ user.username|capitalize }}</a>
+        </td>
+        <td>{{ user.email }}</td>
+        <td>
+            <form method="POST" action="{{ url_for('users.delete_profile', id=user.id) }}">
+                {% if delete_form %}
+                    {{ delete_form.hidden_tag() }}
+                {% endif %}
+                <button type="submit" class="btn_eliminar" onclick="return confirm('¿Seguro que deseas eliminar este usuario?');">
+                    Eliminar
+                </button>
+            </form>
+        </td>
+        <td>
+            <form method="GET" action="{{ url_for('users.edit_profile', id=user.id) }}">
+                <button type="submit" class="btn_edit">
+                    Editar
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+        <tr>
+            <td colspan="4">No hay usuarios registrados aún.</td>
+        </tr>
+    {% endfor %}
+</table>
+</main>
+{% endblock %}

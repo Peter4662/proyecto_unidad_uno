@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Registro de usuario{% endblock %}
+
+
+{% block content %}
+
+<form id="register_form" method="POST" action="{{ url_for('users.register') }}"
+onsubmit="return validarRegistro();">
+
+    <h2 class="titulo_principal">Registro</h2>
+    {{ form.hidden_tag() }}
+
+    <div>
+        {{ form.username.label(class="label_register") }}
+        {{ form.username(class="input_register") }}
+        <small id="usernameError" class="error"></small>
+    </div>
+
+    <div>
+        {{ form.email.label(class="label_register") }}
+        {{ form.email(class="input_register") }}
+        <small id="emailError" class="error"></small>
+    </div>
+
+    <div>
+        {{ form.password.label(class="label_register") }}
+        {{ form.password(class="input_register") }}
+        <small id="passwordError" class="error"></small>
+    </div>
+
+    <div>
+        {{ form.confirm_password.label(class="label_register") }}
+        {{ form.confirm_password(class="input_register") }}
+        <small id="confirmPasswordError" class="error"></small>
+    </div>
+
+    <div><br>
+        {{ form.submit(class="btn_registro") }}
+    </div>
+</form>
+{% endblock %}

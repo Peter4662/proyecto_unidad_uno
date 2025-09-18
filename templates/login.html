@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Login{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<script src="../static/js/val_forms.js"></script>
+
+<body>
+    <div class="login-container">
+        <div class="login-image"></div>
+        <div class="login-form">
+            <div class="login-box">
+                <h2>Iniciar sesión</h2>
+                <form method="POST" action="{{ url_for('users.login') }}" onsubmit="return validarInicioSesion();">
+                    {{ form.hidden_tag() }}
+                    <div>
+                        {{ form.email.label }}
+                        {{ form.email(class="login-email") }}
+                    </div>
+                    <div>
+                        {{ form.password.label }}
+                        {{ form.password(class="login-pass") }}
+                    </div><br>
+                    <div>
+                        {{ form.submit(class="btn-primary") }}
+                    </div>
+                </form>
+                <br><br>
+                <p>¿No tienes cuenta? <a href="{{ url_for('users.register') }}">Registrate aquí</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

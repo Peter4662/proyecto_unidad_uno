@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>{% block title %}Mini App{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+
+<script src="{{ url_for('static', filename='js/val_forms.js') }}"></script>
+
+<body>
+  <nav class="navbar">
+    {% if session.get('user_id') %}
+    <a href="{{ url_for('home') }}">Inicio</a>
+    <a href="{{ url_for('users.register') }}"> Registrar</a>
+    <a href="{{ url_for('users.logout') }}" onclick="return confirm('¿Estas seguro de cerrar sesión?');">
+      Cerrar sesión</a>
+    <a href="{{ url_for('users.profile', id=session.get('user_id')) }}">
+      Perfil ({{ session.get('username')|capitalize }})
+    </a>
+    {% else %}
+    <a href="{{ url_for('users.login') }}">Login</a>
+    {% endif %}
+  </nav>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+
+</html>

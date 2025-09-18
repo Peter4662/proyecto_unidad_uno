@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Editar perfil{% endblock %}
+
+{% block content %}
+<div class="edit-container">
+    <div class="edit-box">
+        <h2>Editar perfil</h2>
+
+        <form method="POST" action="{{ url_for('users.edit_profile', id=user.id) }}" onsubmit="return validarEdicion() && editar();">
+            {{ form.hidden_tag() }}
+
+            <div class="edit_form">
+                {{ form.username.label }}
+                {{ form.username(class="form-control") }}
+                {% for error in form.username.errors %}
+                    <small class="error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="edit_form">
+                {{ form.email.label }}
+                {{ form.email(class="form-control") }}
+                {% for error in form.email.errors %}
+                    <small class="error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="edit_form">
+                {{ form.password.label }}
+                {{ form.password(class="form-control") }}
+                {% for error in form.password.errors %}
+                    <small class="error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">Guardar cambios</button>
+                <a href="{{ url_for('users.user_list') }}" class="btn-cancel" onclick="return confirm('¿Deseas cancelar la edición?');">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
